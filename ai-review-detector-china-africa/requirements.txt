@@ -1,0 +1,8 @@
+# runtime and demo (pip install -e ".[demo]")
+onnxruntime
+tokenizers>=0.15,<1.0   # 1.0 changed the API; detector.py is tested on 0.23
+numpy
+pandas
+streamlit
+# training, export and evaluation scripts (pip install -e ".[train]")
+# torch, transformers, scikit-learn, onnx, onnxscript

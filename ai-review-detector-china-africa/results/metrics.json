@@ -1,0 +1,47 @@
+{
+ "baseline_unadapted": {
+  "accuracy": 0.503,
+  "ai_detected": 0.093,
+  "real_passed": 0.913,
+  "note": "137/150 real passed, 14/150 AI detected at threshold 0.5"
+ },
+ "adapted_5fold_cv": {
+  "n_pairs": 150,
+  "accuracy": 0.8,
+  "ai_detected": 0.847,
+  "real_passed": 0.753,
+  "auc": 0.861
+ },
+ "by_platform": {
+  "AliExpress": {
+   "n_pairs": 55,
+   "accuracy": 0.736,
+   "ai_detected": 0.8,
+   "real_passed": 0.673,
+   "auc": 0.787
+  },
+  "Jumia": {
+   "n_pairs": 55,
+   "accuracy": 0.809,
+   "ai_detected": 0.891,
+   "real_passed": 0.727,
+   "auc": 0.9
+  },
+  "Kilimall": {
+   "n_pairs": 40,
+   "accuracy": 0.875,
+   "ai_detected": 0.85,
+   "real_passed": 0.9,
+   "auc": 0.934
+  }
+ },
+ "benchmark_salminen": {
+  "distilbert_acc": 0.9847,
+  "distilbert_auc": 0.9989,
+  "roberta_acc": 0.9802,
+  "linear_svm_acc": 0.9453,
+  "logreg_acc": 0.9337,
+  "random_forest_acc": 0.9057,
+  "published_roberta_acc": 0.9664
+ }
+}

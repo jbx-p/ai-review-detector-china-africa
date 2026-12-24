@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "review-detector"
+version = "0.1.0"
+description = "Screening aid for AI-generated e-commerce reviews (ONNX, CPU)"
+requires-python = ">=3.9"
+dependencies = ["onnxruntime", "tokenizers>=0.15,<1.0", "numpy"]
+
+[project.optional-dependencies]
+demo = ["streamlit", "pandas"]
+test = ["onnx"]
+train = ["torch", "transformers", "scikit-learn", "pandas", "onnx", "onnxscript"]
+
+[tool.setuptools]
+packages = ["review_detector"]

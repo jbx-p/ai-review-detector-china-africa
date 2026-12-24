@@ -1,0 +1,24 @@
+# models and data stay out of git (large, or not mine to redistribute)
+model_dir*/
+models/
+*.onnx
+*.onnx.data
+*.safetensors
+*.bin
+data/raw/
+data/*.xlsx
+# anything with real platform review text or respondent data
+china_africa*.csv
+fresh_test.csv
+cv_predictions.csv
+scored_reviews.csv
+feedback.csv
+survey*.csv
+*.sav
+# python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.ipynb_checkpoints/
+.DS_Store
