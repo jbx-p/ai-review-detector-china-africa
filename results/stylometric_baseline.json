@@ -1,0 +1,72 @@
+{
+  "A punctuation and emoji counts": {
+    "accuracy": 0.633,
+    "acc_ci": [
+      0.583,
+      0.683
+    ],
+    "auc": 0.704,
+    "auc_ci": [
+      0.653,
+      0.751
+    ]
+  },
+  "B broader surface features": {
+    "accuracy": 0.787,
+    "acc_ci": [
+      0.743,
+      0.827
+    ],
+    "auc": 0.809,
+    "auc_ci": [
+      0.755,
+      0.858
+    ]
+  },
+  "C all surface features": {
+    "accuracy": 0.787,
+    "acc_ci": [
+      0.747,
+      0.83
+    ],
+    "auc": 0.807,
+    "auc_ci": [
+      0.756,
+      0.858
+    ]
+  },
+  "Fine-tuned DistilBERT (reference)": {
+    "accuracy": 0.8,
+    "acc_ci": [
+      0.753,
+      0.843
+    ],
+    "auc": 0.861,
+    "auc_ci": [
+      0.82,
+      0.899
+    ]
+  },
+  "B + fine-tuned score": {
+    "accuracy": 0.853,
+    "acc_ci": [
+      0.813,
+      0.893
+    ],
+    "auc": 0.897,
+    "auc_ci": [
+      0.858,
+      0.932
+    ]
+  },
+  "style_matched_pairs": {
+    "pairs": 48,
+    "finetuned_accuracy": 0.76,
+    "ci": [
+      0.677,
+      0.844
+    ],
+    "finetuned_auc": 0.806,
+    "surface_model_auc": 0.562
+  }
+}

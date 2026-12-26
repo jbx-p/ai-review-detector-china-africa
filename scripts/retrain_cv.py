@@ -28,6 +28,8 @@ p.add_argument("--lr", type=float, default=2e-5)
 p.add_argument("--batch", type=int, default=16)
 p.add_argument("--max-len", type=int, default=256)
 p.add_argument("--seed", type=int, default=42)
+p.add_argument("--normalize-style", action="store_true",
+               help="strip surface style (case, punctuation, digits, emoji, non-ASCII) from every text before training and scoring")
 p.add_argument("--smoke", action="store_true", help="1 fold, 1 epoch, tiny replay: checks that everything runs")
 a = p.parse_args()
 if a.smoke:
@@ -38,6 +40,13 @@ dev = "cuda" if torch.cuda.is_available() else "cpu"
 print("device:", dev)
 
 # ---- data ----
+import re as _re
+def _norm(t):
+    t = str(t).lower().encode("ascii", "ignore").decode()
+    t = _re.sub(r"\d+", " ", t)
+    t = _re.sub(r"[^a-z' ]+", " ", t)
+    return _re.sub(r"\s+", " ", t).strip()
+
 ca = pd.read_csv(a.test_csv)
 assert len(ca) % 2 == 0
 n = len(ca) // 2
@@ -48,6 +57,9 @@ ca["y"] = (ca.label == "ai").astype(int)
 orig = pd.read_csv(a.orig_csv)[["label", "text_"]].dropna().drop_duplicates("text_")
 orig["y"] = (orig.label == "CG").astype(int)
 orig = orig.rename(columns={"text_": "text"})
+if a.normalize_style:
+    ca["text"] = ca.text.map(_norm); orig["text"] = orig.text.map(_norm)
+    print("style normalisation ON: example ->", ca.text.iloc[0][:80])
 per = a.replay // 2
 rep = pd.concat([orig[orig.y == 0].sample(per, random_state=a.seed),
                  orig[orig.y == 1].sample(per, random_state=a.seed)])
