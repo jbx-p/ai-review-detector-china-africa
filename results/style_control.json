@@ -1,0 +1,9 @@
+{
+  "folds": "same 5 pair-grouped folds as the main cross-validation",
+  "finetuned_raw": {"accuracy": 0.800, "auc": 0.861},
+  "finetuned_style_stripped": {"accuracy": 0.733, "auc": 0.808, "ai_recall": 0.780, "human_recall": 0.687},
+  "surface_features_13": {"accuracy": 0.787, "auc": 0.809},
+  "punctuation_emoji_only": {"accuracy": 0.633, "auc": 0.704},
+  "surface_plus_finetuned_score": {"accuracy": 0.853, "auc": 0.897},
+  "style_matched_pairs": {"pairs": 48, "finetuned_accuracy": 0.760, "finetuned_auc": 0.806, "surface_model_auc": 0.562}
+}

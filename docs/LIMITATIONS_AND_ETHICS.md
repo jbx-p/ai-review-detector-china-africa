@@ -23,3 +23,7 @@ Out of scope: automatic deletion or penalties, evidence of authorship in dispute
 - No survey data or respondent information is in this repository.
 - The demo can save reviews you type and your labels to a local `feedback.csv`. Do not enter personal data. The file is excluded by `.gitignore`.
 - A detector that wrongly flags genuine customers can harm them and the platform. Keep a person in the decision.
+
+## Surface style
+
+The AI reviews were cleaner than the genuine reviews on surface cues (punctuation, emoji, capitalisation, non-ASCII characters). A surface-feature baseline reached 78.7% accuracy against 80.0% for the fine-tuned model, and removing surface style lowered the fine-tuned model to 73.3%. The results describe how well one generator's output separates from these genuine reviews. They need validation with other generators and style-matched samples.

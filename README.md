@@ -69,3 +69,21 @@ See [CITATION.cff](CITATION.cff). The thesis is not yet public; a link will be a
 ## Licence
 
 Code: MIT. The AI-generated sample reviews in `data/` are released under the same licence. The Salminen et al. dataset and the platform reviews belong to their original owners and are not included.
+
+## Surface-style control (added 27 Dec 2026)
+
+A possible confound is that the fine-tuned model separates the classes by punctuation and similar cues instead of wording. In the test set, emoji occur in 15 of 150 genuine reviews and 1 of 150 AI reviews, non-ASCII characters in 22 and 1, and sentence-final punctuation in 45 and 97. The control below uses the same five pair-grouped folds.
+
+| Model | Accuracy | AUC |
+|---|---|---|
+| Fine-tuned DistilBERT, raw text | 80.0% | 0.861 |
+| Fine-tuned DistilBERT, style stripped | 73.3% | 0.808 |
+| Logistic regression, 13 surface features | 78.7% | 0.809 |
+| Logistic regression, punctuation and emoji counts only | 63.3% | 0.704 |
+| Surface features plus the fine-tuned score | 85.3% | 0.897 |
+
+"Style stripped" means lowercase text with no punctuation, digits, emoji or non-ASCII characters, in both training and test data (`--normalize-style`). On the 48 pairs matched on ending punctuation and initial capital, with no emoji, non-ASCII characters or exclamation marks, the fine-tuned model scored 76.0% (AUC 0.806) and the surface model's AUC fell to 0.562.
+
+About seven points of the raw accuracy depended on surface style. The remainder may still reflect the habits of the single generator that wrote the AI reviews, so it is not evidence of general AI-text detection.
+
+Reproduce: `python scripts/stylometric_baseline.py cv_predictions.csv` and `python scripts/retrain_cv.py ... --normalize-style`.
